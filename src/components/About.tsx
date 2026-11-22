@@ -7,7 +7,7 @@ export const About: React.FC = () => {
   return (
     <div className="pt-20">
       {/* Hero */}
-      <section className="bg-brand-bg py-24 px-6 border-b border-brand-border">
+      <section className="bg-brand-bg py-16 md:py-24 px-4 sm:px-6 border-b border-brand-border">
         <div className="max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -277,7 +277,7 @@ export const About: React.FC = () => {
             <div>
               <h3 className="text-xl font-bold mb-4 text-brand-primary">Research Expertise</h3>
               <p className="text-brand-muted mb-6">
-                Dr. Campbell has served as a Principal Investigator and Sub-investigator across numerous industry-sponsored clinical trials, specializing in Chronic Migraine (CM), Alzheimer’s Disease (AD), and Neuromuscular and Movement Disorders.
+                Dr. Campbell has served as a Principal Investigator and Sub-investigator across numerous industry-sponsored clinical trials, specializing in Multiple Sclerosis (MS), Chronic Migraine (CM), Alzheimer’s Disease (AD), and Neuromuscular and Movement Disorders.
               </p>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">

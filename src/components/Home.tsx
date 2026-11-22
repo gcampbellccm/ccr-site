@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Section, Button } from './UI';
-import { Shield, Users, Microscope, Zap, ChevronRight, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Shield, Users, Microscope, Zap, ChevronRight, ArrowRight, CheckCircle2, Activity } from 'lucide-react';
 
 interface HomeProps {
   onPageChange: (page: string) => void;
@@ -12,14 +12,14 @@ export const Home: React.FC<HomeProps> = ({ onPageChange, onOpenWizard }) => {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center px-10 overflow-hidden bg-brand-bg">
-        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[1fr_340px] gap-10 items-stretch relative z-10">
+      <section className="relative min-h-[80vh] flex items-center px-4 sm:px-6 lg:px-10 overflow-hidden bg-brand-bg py-12 lg:py-0">
+        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[1fr_340px] gap-8 lg:gap-10 items-stretch relative z-10">
           {/* Main Hero Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="bg-white p-12 md:p-16 rounded-2xl shadow-sm border border-brand-border flex flex-col justify-center"
+            className="bg-white p-8 md:p-12 lg:p-16 rounded-2xl shadow-sm border border-brand-border flex flex-col justify-center"
           >
             <div className="text-brand-primary text-xs font-bold uppercase tracking-[1.5px] mb-4">
               Clinical Excellence in Neurology
@@ -28,7 +28,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange, onOpenWizard }) => {
               Advancing Neuroscience through <br />Patient-Centered Research.
             </h1>
             <p className="text-base md:text-lg text-brand-muted mb-10 leading-relaxed max-w-xl">
-              Leading the discovery of tomorrow's treatments for Chronic Migraine, Alzheimer’s Disease, and Neuromuscular and Movement Disorders with institutional rigor and patient-centered care.
+              Leading the discovery of tomorrow's treatments for Multiple Sclerosis, Chronic Migraine, Alzheimer’s Disease, and Neuromuscular & Movement Disorders with institutional rigor and patient-centered care.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" onClick={onOpenWizard}>
@@ -102,8 +102,8 @@ export const Home: React.FC<HomeProps> = ({ onPageChange, onOpenWizard }) => {
               Learn more about our team <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </div>
-            <div className="grid grid-cols-3 gap-4">
-              <div className="space-y-4 pt-12">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="space-y-4 pt-6 lg:pt-12">
                 <div className="rounded-2xl overflow-hidden shadow-lg">
                   <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=500" alt="Consultation Room" className="w-full h-48 object-cover" referrerPolicy="no-referrer" />
                 </div>
@@ -121,7 +121,7 @@ export const Home: React.FC<HomeProps> = ({ onPageChange, onOpenWizard }) => {
                   <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&q=80&w=500" alt="Patient Care" className="w-full h-64 object-cover" referrerPolicy="no-referrer" />
                 </div>
               </div>
-              <div className="space-y-4 pt-20">
+              <div className="space-y-4 pt-4 lg:pt-20">
                 <div className="bg-brand-secondary p-8 rounded-2xl text-brand-text">
                   <div className="text-4xl font-black mb-2">95%</div>
                   <div className="text-xs font-bold uppercase tracking-widest opacity-80">Enrollment Goal Achievement</div>
@@ -138,39 +138,46 @@ export const Home: React.FC<HomeProps> = ({ onPageChange, onOpenWizard }) => {
       <Section className="bg-brand-bg">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Therapeutic Focus</h2>
-          <p className="text-brand-muted">Our site specializes in complex neurology trials, with a primary focus on Chronic Migraine, Alzheimer’s, and Neuromuscular and Movement Disorders.</p>
+          <p className="text-brand-muted">Our site specializes in complex neurology trials, with deep clinical expertise in Chronic Migraine, Multiple Sclerosis, Alzheimer’s, and Movement Disorders.</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { 
-              title: 'Chronic Migraine', 
-              desc: 'Extensive experience in Phase III-V prevention and acute treatment trials for migraine and headache disorders.',
-              icon: <Zap className="text-brand-primary" size={32} />
+              title: 'Migraine & Headache', 
+              desc: 'Extensive experience in Phase II-IV prevention and acute treatment trials for episodic and chronic migraine.',
+              icon: <Zap className="text-brand-primary" size={28} />
             },
             { 
-              title: 'Alzheimer’s Disease', 
-              desc: 'Specialized focus on MCI and early AD research, utilizing sophisticated diagnostic and monitoring protocols.',
-              icon: <Microscope className="text-brand-primary" size={32} />
+              title: 'Multiple Sclerosis', 
+              desc: 'Dedicated rapid-infusion suite and specialized monitoring for RMS disease-modifying therapies.',
+              icon: <Activity className="text-brand-primary" size={28} />
             },
             { 
-              title: 'Neuromuscular and Movement Disorders', 
-              desc: 'Expertise in Parkinson\'s Disease, Essential Tremor, and other movement-related neurological conditions.',
-              icon: <Users className="text-brand-primary" size={32} />
+              title: 'Alzheimer’s & Memory', 
+              desc: 'Specialized focus on MCI and early AD research, utilizing advanced biomarker and diagnostic protocols.',
+              icon: <Microscope className="text-brand-primary" size={28} />
+            },
+            { 
+              title: 'Parkinson’s & Movement', 
+              desc: 'Expertise in Parkinson’s Disease motor fluctuations, tremor, and neurodegenerative movement disorders.',
+              icon: <Users className="text-brand-primary" size={28} />
             }
           ].map((item, i) => (
             <motion.div 
               key={i}
-              whileHover={{ y: -10 }}
-              className="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all"
+              whileHover={{ y: -6 }}
+              className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all flex flex-col justify-between"
             >
-              <div className="mb-6">{item.icon}</div>
-              <h3 className="text-xl font-bold mb-4">{item.title}</h3>
-              <p className="text-brand-muted text-sm leading-relaxed mb-6">{item.desc}</p>
+              <div>
+                <div className="mb-5">{item.icon}</div>
+                <h3 className="text-lg font-bold mb-3">{item.title}</h3>
+                <p className="text-brand-muted text-xs leading-relaxed mb-6">{item.desc}</p>
+              </div>
               <button 
-                className="text-brand-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all"
+                className="text-brand-primary font-bold text-xs flex items-center gap-1.5 hover:gap-2.5 transition-all text-left"
                 onClick={() => onPageChange('studies')}
               >
-                View Research Expertise <ChevronRight size={16} />
+                View Studies <ChevronRight size={14} />
               </button>
             </motion.div>
           ))}

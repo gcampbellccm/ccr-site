@@ -128,7 +128,10 @@ export const ForPatients: React.FC<ForPatientsProps> = ({ onOpenWizard }) => {
         </div>
         <div className="max-w-3xl mx-auto space-y-4">
           {[
-            { q: 'Do I have to pay to participate?', a: 'No. Study-related medical exams, lab tests, and medications are provided at no cost to you. Many studies also offer compensation for your time and travel.' },
+            { 
+              q: 'Do I have to pay to participate?', 
+              a: 'All study-specific medical exams, research visits, and protocol laboratory tests are provided at no charge. For investigational drug trials, study medication is provided at no cost. For post-market or registry studies of FDA-approved commercial medications (such as Briumvi), our clinical team assists in obtaining standard insurance prior authorization and manufacturer co-pay support just like in routine medical care. Many studies also offer compensation for time and travel.' 
+            },
             { q: 'Can I leave a study after it has started?', a: 'Yes. Participation is completely voluntary. You can withdraw from a study at any time and for any reason without affecting your future medical care.' },
             { q: 'Will my personal information be kept private?', a: 'Yes. We follow strict HIPAA guidelines and protocol-specific privacy measures to ensure your personal and medical information remains confidential.' },
             { q: 'How long do studies typically last?', a: 'The duration varies significantly depending on the protocol. Some may last a few weeks, while others could span several years. We will discuss the specific timeline with you during the informed consent process.' }

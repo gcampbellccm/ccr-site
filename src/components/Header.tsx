@@ -34,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onPageChange }) => 
         isScrolled ? 'bg-white py-3 shadow-sm' : 'bg-white py-6'
       } border-bottom border-brand-border`}
     >
-      <div className="max-w-7xl mx-auto px-10 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
         {/* Logo Placeholder */}
         <div 
           className="flex items-center gap-3 cursor-pointer group"
@@ -67,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onPageChange }) => 
 
         {/* Mobile Toggle */}
         <button 
-          className="lg:hidden text-brand-text"
+          className="lg:hidden text-brand-text p-2 -mr-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}

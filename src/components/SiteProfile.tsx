@@ -13,7 +13,8 @@ import {
   MapPin, 
   Monitor, 
   Server,
-  Zap
+  Zap,
+  Activity
 } from 'lucide-react';
 
 export const SiteProfile: React.FC = () => {
@@ -120,6 +121,47 @@ export const SiteProfile: React.FC = () => {
                     <div className="font-black mb-1">Kemberlyne Cordero, BSN, RN</div>
                     <div className="text-xs font-bold text-brand-primary uppercase tracking-wider mb-3">Research Infusion Nurse</div>
                     <p className="text-xs text-brand-muted leading-relaxed">Specialist in IV dispensing of IP and infusion therapy. Former VUMC Medical ICU RN. Bilingual (Spanish) with deep experience in Phase II-V neurology protocols.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Therapeutic Areas & Disease States Studied */}
+              <div>
+                <h3 className="text-lg font-black uppercase tracking-widest text-brand-primary mb-6 flex items-center gap-2">
+                  <Activity size={20} /> Therapeutic Areas & Disease States Studied
+                </h3>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="p-5 rounded-2xl bg-brand-bg border border-brand-border">
+                    <div className="flex items-center gap-2 text-brand-primary font-black text-sm mb-2">
+                      <Activity size={16} /> Multiple Sclerosis (MS)
+                    </div>
+                    <p className="text-xs text-brand-muted leading-relaxed">
+                      Specialized rapid-infusion suite, IV disease-modifying therapies (anti-CD20 targeted antibodies like Briumvi), EDSS-certified evaluators, and longitudinal patient tracking for Relapsing MS (RMS).
+                    </p>
+                  </div>
+                  <div className="p-5 rounded-2xl bg-brand-bg border border-brand-border">
+                    <div className="flex items-center gap-2 text-brand-primary font-black text-sm mb-2">
+                      <Zap size={16} /> Migraine & Headache
+                    </div>
+                    <p className="text-xs text-brand-muted leading-relaxed">
+                      Phase II-IV acute & prevention trials, prodrome intervention protocols (CGRP antagonists), novel oral preventatives (MRGPRX2), and botulinum toxin administration.
+                    </p>
+                  </div>
+                  <div className="p-5 rounded-2xl bg-brand-bg border border-brand-border">
+                    <div className="flex items-center gap-2 text-brand-primary font-black text-sm mb-2">
+                      <Microscope size={16} /> Alzheimer’s & Memory
+                    </div>
+                    <p className="text-xs text-brand-muted leading-relaxed">
+                      National registries (ALZ-NET), Mild Cognitive Impairment (MCI) and early Alzheimer’s trials, biomarker diagnostics, and certified cognitive raters (CDR, ADAS-Cog).
+                    </p>
+                  </div>
+                  <div className="p-5 rounded-2xl bg-brand-bg border border-brand-border">
+                    <div className="flex items-center gap-2 text-brand-primary font-black text-sm mb-2">
+                      <Users size={16} /> Movement Disorders
+                    </div>
+                    <p className="text-xs text-brand-muted leading-relaxed">
+                      Parkinson’s Disease motor fluctuations, tremor, continuous infusion therapies, and certified MDS-UPDRS scoring capabilities.
+                    </p>
                   </div>
                 </div>
               </div>

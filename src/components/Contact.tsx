@@ -75,14 +75,27 @@ export const Contact: React.FC = () => {
                     />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-brand-muted">Inquiry Type</label>
-                  <select className="w-full px-6 py-4 bg-gray-50 rounded-2xl border border-transparent focus:border-brand-primary focus:bg-white focus:outline-none transition-all font-medium">
-                    <option>Patient Inquiry</option>
-                    <option>Sponsor / CRO Inquiry</option>
-                    <option>Physician Referral</option>
-                    <option>General Question</option>
-                  </select>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-brand-muted">Inquiry Type</label>
+                    <select className="w-full px-6 py-4 bg-gray-50 rounded-2xl border border-transparent focus:border-brand-primary focus:bg-white focus:outline-none transition-all font-medium">
+                      <option>Patient Inquiry</option>
+                      <option>Sponsor / CRO Inquiry</option>
+                      <option>Physician Referral</option>
+                      <option>General Question</option>
+                    </select>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-brand-muted">Condition / Disease State</label>
+                    <select className="w-full px-6 py-4 bg-gray-50 rounded-2xl border border-transparent focus:border-brand-primary focus:bg-white focus:outline-none transition-all font-medium">
+                      <option value="">Select Disease State (Optional)</option>
+                      <option value="ms">Multiple Sclerosis (RMS / MS)</option>
+                      <option value="migraine">Migraine & Headache Disorders</option>
+                      <option value="alzheimers">Alzheimer’s & Memory Impairment</option>
+                      <option value="parkinsons">Parkinson’s Disease & Movement</option>
+                      <option value="other">Other Neurological Condition</option>
+                    </select>
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-brand-muted">Message</label>

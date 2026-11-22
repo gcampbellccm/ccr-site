@@ -9,13 +9,13 @@ export const Footer: React.FC<FooterProps> = ({ onPageChange }) => {
   return (
     <footer className="bg-brand-bg border-t border-brand-border">
       {/* Stat Bar */}
-      <div className="bg-brand-text text-white py-4 px-10 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] font-bold uppercase tracking-widest">
+      <div className="bg-brand-text text-white py-6 px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-center md:text-left">
         <div className="flex items-center"><span className="accent-dot"></span>Board-Certified Neurology Leadership</div>
         <div className="flex items-center"><span className="accent-dot"></span>Partnered with KI Health Partners (TMO)</div>
         <div className="flex items-center"><span className="accent-dot"></span>Franklin, Tennessee • Research Facility</div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-10 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Column */}
           <div className="space-y-6">

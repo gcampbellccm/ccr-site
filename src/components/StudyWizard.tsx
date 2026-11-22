@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Section, Button } from './UI';
-import { ChevronLeft, ChevronRight, CheckCircle2, Microscope, Zap, Users, MapPin, ClipboardList, Send } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle2, Microscope, Zap, Users, MapPin, ClipboardList, Send, Activity } from 'lucide-react';
 
 interface StudyWizardProps {
   onClose: () => void;
@@ -21,9 +21,10 @@ export const StudyWizard: React.FC<StudyWizardProps> = ({ onClose }) => {
   });
 
   const conditions = [
-    { id: 'neuromuscular', label: 'Neuromuscular and Movement Disorders', icon: <Users size={24} /> },
-    { id: 'parkinsons', label: 'Parkinson’s Disease', icon: <Zap size={24} /> },
-    { id: 'migraine', label: 'Chronic Migraine', icon: <Microscope size={24} /> },
+    { id: 'migraine', label: 'Migraine & Headache Disorders', icon: <Microscope size={24} /> },
+    { id: 'ms', label: 'Multiple Sclerosis (RMS / MS)', icon: <Activity size={24} /> },
+    { id: 'alzheimers', label: 'Alzheimer’s & Memory Impairment', icon: <Users size={24} /> },
+    { id: 'parkinsons', label: 'Parkinson’s Disease & Movement Disorders', icon: <Zap size={24} /> },
     { id: 'other', label: 'Other Neurological Condition', icon: <ClipboardList size={24} /> },
   ];
 
@@ -199,23 +200,93 @@ export const StudyWizard: React.FC<StudyWizardProps> = ({ onClose }) => {
             <p className="text-brand-muted mb-8">Based on your condition ({conditions.find(c => c.id === formData.condition)?.label}), you may be eligible for the following:</p>
             
             <div className="space-y-4 mb-10 text-left">
-              <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-sm">
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="font-bold text-brand-text">Phase III Neurology Study</h4>
-                  <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-1 rounded uppercase tracking-widest">High Match</span>
+              {formData.condition === 'ms' ? (
+                <>
+                  <div className="bg-white p-6 rounded-2xl border-2 border-brand-primary/30 shadow-sm">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <span className="text-[10px] font-bold text-brand-primary uppercase tracking-wider block mb-1">Actively Enrolling • Phase IIIb/IV</span>
+                        <h4 className="font-extrabold text-brand-text text-base">ENABLE: Briumvi (Ublituximab) in Relapsing MS</h4>
+                      </div>
+                      <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2.5 py-1 rounded-full uppercase tracking-widest shrink-0">High Match</span>
+                    </div>
+                    <p className="text-xs text-brand-muted mb-4 leading-relaxed">
+                      Evaluating 1-hour IV infusions of targeted Briumvi (Ublituximab) for adults (ages 18-65) diagnosed with Relapsing Multiple Sclerosis (RMS).
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-brand-accent">
+                      <span className="flex items-center gap-1"><MapPin size={12} /> Franklin, TN Infusion Suite</span>
+                      <span className="bg-brand-bg px-2 py-0.5 rounded text-brand-text">Protocol: TG1101-RMS406</span>
+                      <span className="bg-amber-50 text-amber-900 border border-amber-200/80 px-2 py-0.5 rounded text-[10px] font-semibold">FDA-Approved • Routine Prior Auth</span>
+                    </div>
+                  </div>
+                  <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-sm opacity-80">
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-bold text-brand-text">Multiple Sclerosis Registry & Monitoring</h4>
+                      <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full uppercase tracking-widest">Observational Match</span>
+                    </div>
+                    <p className="text-xs text-brand-muted mb-3 leading-relaxed">Longitudinal observational tracking and future protocol waitlist for emerging MS disease-modifying therapies.</p>
+                  </div>
+                </>
+              ) : formData.condition === 'migraine' ? (
+                <>
+                  <div className="bg-white p-6 rounded-2xl border-2 border-brand-primary/30 shadow-sm">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <span className="text-[10px] font-bold text-brand-primary uppercase tracking-wider block mb-1">Actively Enrolling • Phase IIIb</span>
+                        <h4 className="font-extrabold text-brand-text text-base">PHASES: Ubrelvy for Prodrome Acute Migraine</h4>
+                      </div>
+                      <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2.5 py-1 rounded-full uppercase tracking-widest shrink-0">High Match</span>
+                    </div>
+                    <p className="text-xs text-brand-muted mb-4 leading-relaxed">
+                      Evaluating Ubrelvy taken during the earliest prodrome warning phase before headache pain begins.
+                    </p>
+                    <div className="flex items-center gap-2 text-[11px] font-bold text-brand-accent">
+                      <MapPin size={12} /> Franklin, TN Facility • AbbVie (P25-590)
+                    </div>
+                  </div>
+                  <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-sm">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <span className="text-[10px] font-bold text-brand-primary uppercase tracking-wider block mb-1">Actively Enrolling • Phase II</span>
+                        <h4 className="font-bold text-brand-text">EVOMMUNE: EVO756 for Migraine Prevention</h4>
+                      </div>
+                      <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-1 rounded uppercase tracking-widest">Match</span>
+                    </div>
+                    <p className="text-xs text-brand-muted mb-2 leading-relaxed">Investigational oral targeted therapy for adult migraine prevention.</p>
+                  </div>
+                </>
+              ) : formData.condition === 'alzheimers' ? (
+                <>
+                  <div className="bg-white p-6 rounded-2xl border-2 border-brand-primary/30 shadow-sm">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <span className="text-[10px] font-bold text-brand-primary uppercase tracking-wider block mb-1">Actively Enrolling • Registry</span>
+                        <h4 className="font-extrabold text-brand-text text-base">ALZ-NET: Alzheimer’s Network for Treatment & Diagnostics</h4>
+                      </div>
+                      <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2.5 py-1 rounded-full uppercase tracking-widest shrink-0">High Match</span>
+                    </div>
+                    <p className="text-xs text-brand-muted mb-4 leading-relaxed">
+                      Real-world clinical safety and cognitive registry for individuals receiving new FDA-approved therapeutics.
+                    </p>
+                    <div className="flex items-center gap-2 text-[11px] font-bold text-brand-accent">
+                      <MapPin size={12} /> Franklin, TN Facility • Protocol 4709
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-sm">
+                  <div className="flex justify-between items-start mb-2">
+                    <h4 className="font-bold text-brand-text">Neurology Research Candidate Pool</h4>
+                    <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-1 rounded uppercase tracking-widest">Match</span>
+                  </div>
+                  <p className="text-xs text-brand-muted mb-4 leading-relaxed">
+                    Our team conducts Phase II-IV trials across multiple neurological indications including Parkinson’s, tremor, and neurodegenerative disorders.
+                  </p>
+                  <div className="flex items-center gap-2 text-[10px] font-bold text-brand-accent">
+                    <MapPin size={12} /> Franklin, TN Facility
+                  </div>
                 </div>
-                <p className="text-xs text-brand-muted mb-4 leading-relaxed">Evaluating a new investigational treatment for {conditions.find(c => c.id === formData.condition)?.label}.</p>
-                <div className="flex items-center gap-2 text-[10px] font-bold text-brand-accent">
-                  <MapPin size={12} /> Franklin, TN Facility
-                </div>
-              </div>
-              <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-sm opacity-75">
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="font-bold text-brand-text">Observational Registry</h4>
-                  <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded uppercase tracking-widest">General Match</span>
-                </div>
-                <p className="text-xs text-brand-muted mb-4 leading-relaxed">Long-term data collection for neurological health trends.</p>
-              </div>
+              )}
             </div>
 
             <div className="flex flex-col gap-3">

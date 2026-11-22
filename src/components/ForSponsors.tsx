@@ -11,7 +11,7 @@ export const ForSponsors: React.FC<ForSponsorsProps> = ({ onPageChange }) => {
   return (
     <div className="pt-20">
       {/* Hero - High Impact Sponsor Landing */}
-      <section className="bg-brand-bg py-24 px-6 border-b border-brand-border">
+      <section className="bg-brand-bg py-16 md:py-24 px-4 sm:px-6 border-b border-brand-border">
         <div className="max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -40,8 +40,8 @@ export const ForSponsors: React.FC<ForSponsorsProps> = ({ onPageChange }) => {
 
       {/* TMO Partnership Highlight - Force Multiplier */}
       <Section className="bg-brand-bg border-b border-brand-border py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+          <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
             <div className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-primary border border-brand-border">
               <Award size={32} />
             </div>
@@ -290,10 +290,11 @@ export const ForSponsors: React.FC<ForSponsorsProps> = ({ onPageChange }) => {
             </h3>
             <div className="space-y-4">
               {[
-                { area: 'Chronic Migraine', trials: 'Phase II-V Prevention & Acute' },
-                { area: 'Alzheimer’s Disease', trials: 'MCI & Early AD Research' },
-                { area: 'Neuromuscular and Movement Disorders', trials: 'Parkinson\'s & Essential Tremor' },
-                { area: 'Parkinson’s Disease', trials: 'Movement Disorder Protocols' },
+                { area: 'Multiple Sclerosis (RMS)', trials: 'Phase II-IV Infusions & DMTs' },
+                { area: 'Chronic & Episodic Migraine', trials: 'Phase II-IV Prevention & Acute' },
+                { area: 'Alzheimer’s Disease & MCI', trials: 'MCI & Early AD Registry/Therapeutics' },
+                { area: 'Neuromuscular & Movement Disorders', trials: 'Parkinson\'s & Essential Tremor' },
+                { area: 'Parkinson’s Disease', trials: 'Motor Fluctuations & Infusion Protocols' },
               ].map((item, i) => (
                 <div key={i} className="flex justify-between items-center p-4 rounded-xl bg-brand-bg border border-brand-border">
                   <span className="font-bold text-sm text-brand-text">{item.area}</span>
